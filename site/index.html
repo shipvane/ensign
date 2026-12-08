@@ -223,6 +223,14 @@
     .demo-vid h3{font-size:22px;margin-bottom:6px}
     .demo-vid video{display:block;width:100%;max-width:880px;height:auto;margin:18px auto 0;
       border:1px solid var(--line);border-radius:14px;background:var(--navy);box-shadow:0 8px 28px rgba(14,39,70,.12)}
+    .clips{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px;text-align:left}
+    .clip{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:14px;margin:0}
+    /* One frame size for all three, whatever the recording's shape; each
+       video is letterboxed inside it so the row lines up. */
+    .clip video{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:contain;
+      border-radius:10px;background:#0a1626;border:1px solid var(--line)}
+    .clip h4{font-size:15.5px;margin:12px 2px 4px}
+    .clip p{color:var(--muted);font-size:13.5px;margin:0 2px}
     .demo-vid figcaption{color:var(--muted);font-size:14px;max-width:680px;margin:12px auto 0}
     .ship-hint{display:none;text-align:center;color:var(--muted);font-size:13.5px;margin:-22px 0 34px}
 
@@ -242,6 +250,7 @@
       .fleet,.ev{grid-template-columns:1fr}
       .proof{justify-content:flex-start}
       .slog{padding:20px 16px}
+      .clips{grid-template-columns:1fr}
       .slog-stats{grid-template-columns:1fr}
       .slog-list a{grid-template-columns:44px 1fr auto;gap:10px}
       .slog-meta{display:none}
@@ -569,6 +578,36 @@
           merged after review, and the live app. 35 seconds, no sound.</figcaption>
       </figure>
 
+      <div class="clips">
+        <figure class="clip">
+          <video controls muted playsinline preload="none" width="1148" height="1040"
+                 poster="assets/bridge-launch-run.jpg" aria-label="Screen recording: launching a TideLog ticket from Bridge">
+            <source src="assets/bridge-launch-run.mp4" type="video/mp4" />
+          </video>
+          <h4>Launch from Bridge</h4>
+          <p>Pick a TideLog ticket, confirm, and Engine starts a run in its own Fargate task. 11 seconds.</p>
+        </figure>
+        <figure class="clip">
+          <video controls muted playsinline preload="none" width="1280" height="720"
+                 poster="assets/bridge-live-run.jpg" aria-label="Screen recording: Bridge following a live run of TideLog issue 5">
+            <source src="assets/bridge-live-run.mp4" type="video/mp4" />
+          </video>
+          <h4>Watch it run</h4>
+          <p>Bridge follows TideLog <a href="https://github.com/shipvane/tidelog/issues/5" style="text-decoration:underline">#5</a> live:
+            stage timeline, logs, then a green gate and
+            <a href="https://github.com/shipvane/tidelog/pull/37" style="text-decoration:underline">PR #37</a>, since merged. 20 seconds.</p>
+        </figure>
+        <figure class="clip">
+          <video controls muted playsinline preload="none" width="1520" height="360"
+                 poster="assets/tidelog-notifications.jpg" aria-label="Screen recording: TideLog's agent notifications panel before and after">
+            <source src="assets/tidelog-notifications.mp4" type="video/mp4" />
+          </video>
+          <h4>The feature it shipped</h4>
+          <p>The agent notifications from the example above, in TideLog: empty, then a berth assignment sent
+            and acknowledged. 10 seconds.</p>
+        </figure>
+      </div>
+
       <div class="slog" id="shiplog" hidden>
         <div class="slog-head">
           <h3><span class="slog-dot" aria-hidden="true"></span>Live from the ship log</h3>
@@ -608,7 +647,7 @@
         <p>Shipvane is built on one promise: code only moves forward when it's earned the right to.</p>
         <div class="row">
           <div><span class="dot"></span> Runs in your own cloud</div>
-          <div><span class="dot"></span> Green CI, every time</div>
+          <div><span class="dot"></span> Green CI before every PR</div>
           <div><span class="dot"></span> Your approval to merge</div>
           <div><span class="dot"></span> Ephemeral, per-ticket runs</div>
         </div>
