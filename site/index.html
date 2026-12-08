@@ -28,7 +28,7 @@
   <meta name="twitter:description" content="A full-stack ADLC — the Agentic Software Development Life Cycle — in your own cloud. Ticket to merge-ready PR, gated by real CI and your approval. No black box." />
   <meta name="twitter:image" content="https://shipvane.com/og-image.png" />
 
-  <!-- Cloudflare Turnstile, guarding the waitlist form -->
+  <!-- Cloudflare Turnstile, guarding the demo-request form -->
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
   <style>
     :root{
@@ -141,7 +141,7 @@
     .band .row div{display:flex;align-items:center;gap:9px;font-weight:600;color:#dceaf8}
     .dot{width:10px;height:10px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(232,180,74,.22)}
 
-    /* waitlist */
+    /* demo request (the old waitlist form) */
     .wait{text-align:center}
     .wait form{display:flex;gap:10px;max-width:460px;margin:24px auto 0;flex-wrap:wrap;justify-content:center}
     .wait input{flex:1;min-width:240px;padding:14px 16px;border:1.5px solid var(--line);border-radius:12px;font-size:15px}
@@ -156,6 +156,8 @@
     /* `a{color:inherit}` above would leave this reading as plain text */
     footer .credit{color:var(--green-d)}
     footer .credit:hover{text-decoration:underline}
+    footer .parent{color:var(--navy);font-weight:700}
+    footer .parent:hover{text-decoration:underline}
     .social{display:flex;align-items:center;gap:18px;background:none;position:static;backdrop-filter:none;border:0;z-index:auto}
     .social a{color:var(--muted);display:inline-flex;transition:color .15s ease}
     .social a:hover{color:var(--green-d)}
@@ -181,6 +183,7 @@
     .chip{font-size:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;
       padding:4px 10px;border-radius:999px;white-space:nowrap}
     .chip-dev{color:var(--blue);background:rgba(42,92,156,.08);border:1px solid rgba(42,92,156,.22)}
+    .chip-live{color:var(--ok);background:rgba(18,160,116,.09);border:1px solid rgba(18,160,116,.25)}
     .chip-plan{color:var(--muted);background:rgba(91,107,122,.07);border:1px solid rgba(91,107,122,.2)}
     .proof{margin-top:34px;background:var(--card);border:1px solid var(--line);border-radius:18px;
       padding:26px 28px;display:flex;align-items:center;gap:22px;flex-wrap:wrap;justify-content:space-between}
@@ -221,7 +224,8 @@
        fit — tuned so it hides just before it would overflow. Adding Bridge
        pushed that to 827px, opening a 761-826px window where the bar spilled.
        Tightening the gap here buys the room back rather than collapsing the
-       nav (and the waitlist CTA with it) earlier on tablets. */
+       nav (and the CTA with it) earlier on tablets. "Request a demo" replaced
+       "Join waitlist" at nearly the same width. */
     @media(max-width:920px){
       .nav-links{gap:14px;font-size:14px}
     }
@@ -337,7 +341,7 @@
       <a href="#proof">Proof</a>
       <a href="https://bridge.shipvane.com">Bridge</a>
       <a href="https://github.com/shipvane">GitHub</a>
-      <a class="btn btn-green" href="#waitlist" style="padding:9px 16px">Join waitlist</a>
+      <a class="btn btn-green" href="#demo" style="padding:9px 16px">Request a demo</a>
     </div>
   </div></nav>
 
@@ -350,7 +354,7 @@
         Life Cycle — run inside <strong>your own cloud</strong>. One ticket in, a merge-ready PR out:
         planned, built, and proven against a <strong>real CI build</strong>, gated by <strong>your approval</strong>.</p>
       <div class="cta">
-        <a class="btn btn-green" href="#waitlist">Join the waitlist →</a>
+        <a class="btn btn-green" href="#demo">Request a demo →</a>
         <a class="btn btn-ghost" href="https://github.com/shipvane">View on GitHub</a>
       </div>
     </div>
@@ -471,30 +475,30 @@
 
       <div class="fleet">
         <div class="fl">
-          <div class="top"><h3>Engine</h3><span class="chip chip-dev">In development</span></div>
+          <div class="top"><h3>Engine</h3><span class="chip chip-live">In service</span></div>
           <div class="role">Drives the work</div>
-          <p>The agentic core, packaged to deploy into your own AWS account. It runs the real checkout,
-            build and CI loop where your code already lives — so you own the environment, the logs and
-            the keys.</p>
+          <p>The ADLC core, running on Amazon Bedrock in your own AWS account. Describe a change in plain
+            language or hand it a ticket: it plans, implements, writes tests and runs a real CI gate until
+            it's green, then opens a merge-ready pull request that waits for your approval.</p>
         </div>
         <div class="fl">
-          <div class="top"><h3>Connect</h3><span class="chip chip-dev">In development</span></div>
+          <div class="top"><h3>Connect</h3><span class="chip chip-live">In service</span></div>
           <div class="role">Gets you aboard</div>
-          <p>The tender: point it at a ticket and it hands the work to your Engine, streams progress back,
-            and keeps you in the loop on every approval — without leaving the shell you live in.</p>
+          <p>The developer CLI. It connects straight to your cloud-hosted Engine: hand it a ticket, follow
+            the run as it goes, and see how it ended — without leaving the terminal.</p>
         </div>
         <div class="fl">
-          <div class="top"><h3>Bridge</h3><span class="chip chip-dev">In development</span></div>
+          <div class="top"><h3>Bridge</h3><span class="chip chip-live">In service</span></div>
           <div class="role">Sees everything</div>
-          <p>The dashboard. Run history, live logs, and launch or stop controls — from your browser or your
-            phone.</p>
+          <p>The monitoring UI. Run history, live logs, and start and stop controls for every task — from
+            your browser or your phone.</p>
           <a class="fl-go" href="https://bridge.shipvane.com">Open Bridge →</a>
         </div>
         <div class="fl">
-          <div class="top"><h3>Capstan</h3><span class="chip chip-dev">In development</span></div>
+          <div class="top"><h3>Capstan</h3><span class="chip chip-live">In service</span></div>
           <div class="role">Hauls the backlog</div>
-          <p>The autonomous loop. Point it at a backlog and it works the queue end to end, one reviewable
-            pull request at a time.</p>
+          <p>The autonomous loop, run and controlled locally. Point it at a backlog and it works through
+            it one reviewable pull request at a time.</p>
         </div>
         <div class="fl">
           <div class="top"><h3>Helm</h3><span class="chip chip-plan">Planned</span></div>
@@ -604,20 +608,24 @@
     </div>
   </section>
 
-  <section class="block wait" id="waitlist" style="background:#fff;border-top:1px solid var(--line)">
+  <section class="block wait" id="demo" style="background:#fff;border-top:1px solid var(--line)">
     <div class="wrap">
-      <div class="eyebrow">Early access</div>
-      <h2>Be first aboard.</h2>
-      <p class="lead">Shipvane is in early development. Join the waitlist and we'll reach out when it's ready to sail.</p>
+      <div class="eyebrow">See it run</div>
+      <h2>Come aboard.</h2>
+      <p class="lead">Shipvane is built and running. Leave your email and we'll walk you through a ticket
+        going from request to merge-ready pull request.</p>
       <form id="waitlist-form" action="https://formspree.io/f/mbdvrvke" method="POST">
+        <!-- The form id and Formspree endpoint are the old waitlist's, kept so
+             scripts/check-waitlist.py keeps guarding this path. -->
+        <input type="hidden" name="_subject" value="Shipvane demo request" />
         <input type="email" name="email" placeholder="you@company.com" required autocomplete="email" />
-        <button class="btn btn-dark" type="submit">Join the waitlist</button>
+        <button class="btn btn-dark" type="submit">Request a demo</button>
         <!-- Site key for the `shipvane-waitlist` Turnstile widget. Public by
              design; the matching secret key lives only in Formspree's dashboard,
              which is what actually verifies the token server-side. -->
         <div class="cf-turnstile" data-sitekey="0x4AAAAAAElVOZSIfpUwMhx9" data-theme="light"></div>
-        <p class="msg ok" style="display:none;width:100%;color:var(--ok);font-weight:700;margin-top:8px">Thanks — you're on the list. ⚓</p>
-        <p class="msg err" style="display:none;width:100%;color:#c0392b;font-weight:700;margin-top:8px">Something went off-course. Email <a href="mailto:hello@shipvane.com" style="color:#c0392b;text-decoration:underline">hello@shipvane.com</a> and we'll add you.</p>
+        <p class="msg ok" style="display:none;width:100%;color:var(--ok);font-weight:700;margin-top:8px">Thanks — we'll be in touch to set up a demo. ⚓</p>
+        <p class="msg err" style="display:none;width:100%;color:#c0392b;font-weight:700;margin-top:8px">Something went off-course. Email <a href="mailto:hello@shipvane.com" style="color:#c0392b;text-decoration:underline">hello@shipvane.com</a> and we'll set it up.</p>
         <p class="msg verify" style="display:none;width:100%;color:#c0392b;font-weight:700;margin-top:8px">Finish the verification check above, then try again.</p>
       </form>
     </div>
@@ -639,7 +647,7 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
       </a>
     </nav>
-    <div>Ship your code, just point the way. · © 2026 Shipvane · Created by <a class="credit" href="https://www.gigadude.com" target="_blank" rel="noopener noreferrer">gigadude</a></div>
+    <div>Ship your code, just point the way. · © 2026 Shipvane · A <a class="parent" href="https://vanehouse.com" target="_blank" rel="noopener">Vanehouse</a> company · Created by <a class="credit" href="https://www.gigadude.com" target="_blank" rel="noopener noreferrer">gigadude</a></div>
   </div></footer>
 
   <script>
@@ -702,7 +710,7 @@
   </script>
 
   <script>
-    // Waitlist: submit via fetch so the page never navigates away.
+    // Demo request (formerly the waitlist): submit via fetch so the page never navigates away.
     // Posts to the Formspree endpoint set in the form action (free tier).
     //
     // Cloudflare Turnstile guards it. The widget drops a `cf-turnstile-response`
