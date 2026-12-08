@@ -218,6 +218,12 @@
     .slog-merged{color:var(--ok);background:rgba(18,160,116,.09);border:1px solid rgba(18,160,116,.25)}
     .slog-closed{color:var(--muted);background:rgba(91,107,122,.07);border:1px solid rgba(91,107,122,.2)}
     .slog-open{color:var(--blue);background:rgba(42,92,156,.08);border:1px solid rgba(42,92,156,.22)}
+    /* See it in action: one real recording, no autoplay, no sound track. */
+    .demo-vid{margin-top:34px;text-align:center}
+    .demo-vid h3{font-size:22px;margin-bottom:6px}
+    .demo-vid video{display:block;width:100%;max-width:880px;height:auto;margin:18px auto 0;
+      border:1px solid var(--line);border-radius:14px;background:var(--navy);box-shadow:0 8px 28px rgba(14,39,70,.12)}
+    .demo-vid figcaption{color:var(--muted);font-size:14px;max-width:680px;margin:12px auto 0}
     .ship-hint{display:none;text-align:center;color:var(--muted);font-size:13.5px;margin:-22px 0 34px}
 
     /* The nav collapses at 760px, and its six links + button needed 757px to
@@ -559,6 +565,19 @@
              style="border-color:var(--line);color:var(--ink)">Read the pull requests →</a>
         </div>
       </div>
+
+      <figure class="demo-vid">
+        <h3>See it in action</h3>
+        <video controls muted playsinline preload="none" width="1280" height="720"
+               poster="assets/tidelog-ticket-to-merged-pr.jpg"
+               aria-label="Screen recording: TideLog issue 13 becomes pull request 36, merged, then the live app">
+          <source src="assets/tidelog-ticket-to-merged-pr.mp4" type="video/mp4" />
+        </video>
+        <figcaption>TideLog issue <a href="https://github.com/shipvane/tidelog/issues/13" style="text-decoration:underline">#13</a>,
+          "Allow rafting at Fisherman's Wharf": the ticket, the diff Engine wrote, then
+          <a href="https://github.com/shipvane/tidelog/pull/36" style="text-decoration:underline">PR #36</a>
+          merged after review, and the live app. 35 seconds, no sound.</figcaption>
+      </figure>
 
       <div class="slog" id="shiplog" hidden>
         <div class="slog-head">
