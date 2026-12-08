@@ -10,9 +10,9 @@ You point it at a ticket; it works in a real checkout, proves the change against
 PR for **your approval**. Your code never leaves your environment, and nothing
 merges without your say.
 
-> 🚧 **Early development.** This repository reserves the `shipvane` name across
-> npm, PyPI, and GitHub while the product is built. Docs and the CLI are coming
-> soon — https://shipvane.com
+> **In service.** Engine, Connect, Bridge and Capstan are built and running —
+> watch a real run, ticket to merged PR, at https://shipvane.com. This repo holds
+> that site plus the brand and social assets.
 
 ## Why Shipvane
 
@@ -34,12 +34,11 @@ and you've learned the product.
 
 | | Role | Status |
 |---|---|---|
-| **Engine** | Drives the work — the agentic runtime, deployed into your own cloud | In development |
-| **Connect** | Gets you aboard — the tender: a CLI that carries your orders out to the Engine | In development |
-| **Bridge** | Sees everything — run history, live logs, and run controls from browser or phone | In development |
-| **Capstan** | Hauls the backlog — the autonomous loop, one reviewable PR at a time | In development |
-| **Helm** | Sets the course — the dispatcher: what runs, in what order, under what spend cap | Planned, not yet built |
-| **Ensign** | Flies the flag — **this repo**: shipvane.com plus the brand and social assets | — |
+| **Engine** | Drives the work — the ADLC core on Amazon Bedrock: a request or ticket in, a merge-ready PR out, gated by real CI and your approval | In service |
+| **Connect** | Gets you aboard — the developer CLI that connects straight to your cloud-hosted Engine | In service |
+| **Bridge** | Sees everything — run history, live logs, and start/stop controls from browser or phone | In service |
+| **Capstan** | Hauls the backlog — a locally controlled loop, one reviewable PR at a time | In service |
+| **Helm** | Sets the course — the dispatcher: what runs, in what order, under what spend cap | On the roadmap, not yet built |
 
 **[TideLog](https://github.com/shipvane/tidelog)** isn't part of the fleet. It's
 a real app — a harbor operations logbook — that we build entirely with Shipvane,
@@ -47,14 +46,14 @@ in the open, so anyone can read the pull requests Engine wrote.
 
 Engine speaks the **Model Context Protocol** and signs in over **OAuth**, so the
 Connect CLI is just one way in — you can also drive it straight from the AI
-client you already use. Working today in **Claude Code**, **Claude Desktop**, and
-**Claude mobile**; ChatGPT and other MCP clients coming.
+client you already use. Working today in **Claude Code**, **Claude Desktop** and
+**Claude mobile**, and any MCP client that signs in over OAuth.
 
 ## Where to find it
 - **Web:** https://shipvane.com
-- **npm:** `npm i shipvane` *(reserved)*
-- **PyPI:** `pip install shipvane` *(reserved)*
+- **npm:** `shipvane` *(name reserved; the CLI isn't published there yet)*
+- **PyPI:** `shipvane` *(name reserved; the CLI isn't published there yet)*
 
 ---
 
-© Shipvane. Name-reservation placeholder — not the licensed product.
+© Shipvane, a [Vanehouse](https://vanehouse.com) company.
