@@ -422,7 +422,7 @@
 
       <div class="ship-scroll">
       <svg class="ship" viewBox="0 96 1000 306" role="img"
-           aria-label="Cutaway of a ship labelling each Shipvane component: Connect is the gangway, Capstan sits on the foredeck, Engine is belowdecks, Bridge is the command deck, Helm is inside the bridge, and Ensign is the flag at the stern.">
+           aria-label="Cutaway of a ship labelling each Shipvane component: Connect is the gangway, Capstan sits on the foredeck, Engine is belowdecks, Bridge is the command deck, and Helm is inside the bridge.">
         <!-- sea -->
         <path d="M0 300 H1000 V402 H0 Z" fill="#eaf2fa"/>
         <path d="M0 300 H1000" stroke="#cfe0f2" stroke-width="2"/>
@@ -447,7 +447,7 @@
         <circle cx="650" cy="228" r="13" fill="none" stroke="var(--green)" stroke-width="3"/>
         <path d="M650 215 V241 M637 228 H663" stroke="var(--green)" stroke-width="2.5"/>
 
-        <!-- ensign at the stern -->
+        <!-- ensign at the stern: decoration only, not a product -->
         <path d="M789 252 V168" stroke="var(--navy)" stroke-width="3"/>
         <path d="M789 172 L836 185 L789 198 Z" fill="var(--green)"/>
 
@@ -463,10 +463,6 @@
         <path class="ldr" d="M556 228 H634"/>
         <text class="nm" x="548" y="222" text-anchor="end">Helm</text>
         <text class="rl" x="548" y="241" text-anchor="end">sets the course</text>
-
-        <path class="ldr" d="M838 185 H872"/>
-        <text class="nm" x="880" y="180">Ensign</text>
-        <text class="rl" x="880" y="199">flies the flag</text>
 
         <path class="ldr" d="M456 308 V344"/>
         <text class="nm" x="456" y="366" text-anchor="middle">Engine</text>
@@ -507,16 +503,10 @@
             it one reviewable pull request at a time.</p>
         </div>
         <div class="fl">
-          <div class="top"><h3>Helm</h3><span class="chip chip-plan">Planned</span></div>
+          <div class="top"><h3>Helm</h3><span class="chip chip-plan">On the roadmap</span></div>
           <div class="role">Sets the course</div>
           <p>The dispatcher: what runs, in what order, at what concurrency, under what spend cap. Designed,
             not yet built — and we'd rather say so.</p>
-        </div>
-        <div class="fl">
-          <div class="top"><h3>Ensign</h3><span class="chip chip-plan">Not a product</span></div>
-          <div class="role">Flies the flag</div>
-          <p>The colours a ship runs up to declare who she is. It's this site — the one part of the fleet
-            you're already looking at.</p>
         </div>
       </div>
 
@@ -605,7 +595,6 @@
         <div class="client"><span class="ck">✓</span> Claude Code</div>
         <div class="client"><span class="ck">✓</span> Claude Desktop</div>
         <div class="client"><span class="ck">✓</span> Claude Mobile</div>
-        <div class="client soon">ChatGPT <span class="lab">coming</span></div>
       </div>
       <p class="clients-note">…and any MCP-compatible client, authenticated over standard OAuth.</p>
     </div>
