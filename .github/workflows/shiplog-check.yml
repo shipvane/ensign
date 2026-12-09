@@ -1,0 +1,26 @@
+name: Ship log view
+
+# The Proof section's live ship log decides what each PR's chip says and how the
+# merged count splits (site/shiplog.js). Pure functions, so they are tested in
+# Node rather than in a browser.
+
+on:
+  pull_request:
+    paths:
+      - "site/shiplog.js"
+      - "site/index.html"
+      - "scripts/shiplog.test.js"
+      - ".github/workflows/shiplog-check.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: node --test scripts/shiplog.test.js
