@@ -261,6 +261,9 @@
       .slog-stats{grid-template-columns:1fr}
       .slog-list a{grid-template-columns:44px 1fr auto;gap:10px}
       .slog-meta{display:none}
+      /* "Merged · assisted" reads "Assisted" here: the full chip left a phone's
+         PR title a few characters wide. The colour still says merged. */
+      .slog-pre{display:none}
       /* Shrunk to phone width the labels stop being readable, so let the
          diagram keep its size and scroll inside its own box instead. */
       .ship-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-bottom:34px}
@@ -705,6 +708,7 @@
     <div>Ship your code, just point the way. · © 2026 Shipvane · A <a class="parent" href="https://vanehouse.com" target="_blank" rel="noopener">Vanehouse</a> company · Created by <a class="credit" href="https://www.gigadude.com" target="_blank" rel="noopener noreferrer">gigadude</a></div>
   </div></footer>
 
+  <script src="shiplog.js"></script>
   <script>
     // Live ship log: the demo board's latest PRs and its real success rate, read
     // from Bridge's public endpoint (bridge/routers/public.py). Every outcome is
@@ -712,7 +716,8 @@
     // because ticket titles are user-written. Any failure leaves the block hidden.
     (function () {
       var box = document.getElementById('shiplog');
-      if (!box || !window.fetch) return;
+      var view = window.ShiplogView;
+      if (!box || !window.fetch || !view) return;
       var $ = function (id) { return document.getElementById(id); };
       function money(v) { return '$' + v.toFixed(2); }
       function ago(iso) {
@@ -739,11 +744,12 @@
             : 'of agent runs merged (' + s.merged_runs + ' of ' + s.terminal_runs + ', last ' + d.window_days + ' days)';
           $('shiplog-cost').textContent = s.cost_per_merged_pr_usd == null ? '—' : money(s.cost_per_merged_pr_usd);
           $('shiplog-merged').textContent = s.merged_runs == null ? '—' : String(s.merged_runs);
-          $('shiplog-merged-label').textContent = 'PRs merged into TideLog, last ' + d.window_days + ' days';
+          // "(11 clean, 2 human-assisted)" once Bridge sends the split (SVE-178).
+          $('shiplog-merged-label').textContent = view.mergedLabel(s, d.window_days);
           $('shiplog-note').textContent = 'Every run, failures included · updated ' + ago(d.generated_at);
           var list = $('shiplog-list');
           d.prs.slice(0, 8).forEach(function (p) {
-            if (!/^https:\/\/github\.com\//.test(p.pr_url || '')) return;
+            if (!view.isPrUrl(p.pr_url)) return;
             var a = el('a');
             a.href = p.pr_url; a.target = '_blank'; a.rel = 'noopener noreferrer';
             a.appendChild(el('span', 'slog-num', p.pr_number ? '#' + p.pr_number : 'PR'));
@@ -753,9 +759,16 @@
             if (p.duration_ms != null) meta.push(Math.max(1, Math.round(p.duration_ms / 60000)) + ' min');
             if (p.finished_at) meta.push(ago(p.finished_at));
             a.appendChild(el('span', 'slog-meta', meta.join(' · ')));
-            var state = p.pr_state || 'unknown';
-            var label = { merged: 'Merged', closed: 'Closed', open: 'Open' }[state];
-            a.appendChild(el('span', 'slog-chip slog-' + (label ? state : 'closed'), label || 'Unknown'));
+            // Open (or not yet reconciled) reads "In review"; a merge a person
+            // fixed up is marked as such (SVE-178/SVE-180). See shiplog.js.
+            var c = view.chip(p);
+            var chipEl = el('span', 'slog-chip ' + c.cls, c.prefix ? null : c.label);
+            if (c.prefix) {
+              chipEl.appendChild(el('span', 'slog-pre', c.prefix));
+              chipEl.appendChild(document.createTextNode(c.label.slice(c.prefix.length)));
+            }
+            if (c.title) chipEl.title = c.title;
+            a.appendChild(chipEl);
             var li = el('li'); li.appendChild(a); list.appendChild(li);
           });
           box.hidden = false;
