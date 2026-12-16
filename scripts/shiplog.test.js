@@ -61,3 +61,39 @@ test('SVE-178: a Bridge without the split renders the label as before', () => {
   assert.equal(view.mergedLabel({ merged_runs: 13, merged_clean: 11 }, 90), 'PRs merged into TideLog, last 90 days');
   assert.equal(view.mergedLabel(undefined, 90), 'PRs merged into TideLog, last 90 days');
 });
+
+// --- all time (Bridge "switch public proof to all-time") ----------------------
+// Bridge now sends `since` (the first counted run's day). Bridge and the site
+// deploy independently, so both payload shapes must render, and no shape may
+// print "null" or a fake window.
+
+const S = { merged_runs: 16, terminal_runs: 37, merged_clean: 13, merged_assisted: 3 };
+const ALL_TIME = { since: '2026-08-06', window_days: 133, stats: S };
+const NO_WINDOW = { since: '2026-08-06', window_days: null, stats: S };
+const OLD = { window_days: 90, stats: S };
+
+test('all time: the labels say since the first run, never a window', () => {
+  for (const d of [ALL_TIME, NO_WINDOW]) {
+    assert.equal(view.rateLabel(S, d), 'of agent runs merged (16 of 37, since Aug 2026)');
+    assert.equal(view.mergedLabel(S, d), 'PRs merged into TideLog since Aug 2026 (13 clean, 3 human-assisted)');
+  }
+});
+
+test('an older Bridge (window_days only) renders exactly as before', () => {
+  assert.equal(view.rateLabel(S, OLD), 'of agent runs merged (16 of 37, last 90 days)');
+  assert.equal(view.mergedLabel(S, OLD), 'PRs merged into TideLog, last 90 days (13 clean, 3 human-assisted)');
+  assert.equal(view.mergedLabel(S, 90), 'PRs merged into TideLog, last 90 days (13 clean, 3 human-assisted)');
+});
+
+test('since is read as text: the month never shifts with the time zone', () => {
+  assert.equal(view.recordSpan({ since: '2026-12-01' }), 'since Dec 2026');
+  assert.equal(view.recordSpan({ since: '2027-01-01T00:00:00Z' }), 'since Jan 2027');
+});
+
+test('no usable span is left out, never "null" or "undefined"', () => {
+  for (const d of [{}, { since: null, window_days: null }, { since: 'soon' }, { since: '2026-13-01' }, { window_days: 0 }, undefined]) {
+    assert.equal(view.recordSpan(d), '');
+    assert.equal(view.rateLabel(S, d), 'of agent runs merged (16 of 37)');
+    assert.equal(view.mergedLabel(S, d), 'PRs merged into TideLog (13 clean, 3 human-assisted)');
+  }
+});

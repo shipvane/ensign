@@ -741,11 +741,12 @@
           $('shiplog-rate').textContent = s.success_rate == null ? '—' : Math.round(s.success_rate * 100) + '%';
           $('shiplog-rate-label').textContent = s.success_rate == null
             ? 'of runs merged (not measured yet)'
-            : 'of agent runs merged (' + s.merged_runs + ' of ' + s.terminal_runs + ', last ' + d.window_days + ' days)';
+            : view.rateLabel(s, d);
           $('shiplog-cost').textContent = s.cost_per_merged_pr_usd == null ? '—' : money(s.cost_per_merged_pr_usd);
           $('shiplog-merged').textContent = s.merged_runs == null ? '—' : String(s.merged_runs);
           // "(11 clean, 2 human-assisted)" once Bridge sends the split (SVE-178).
-          $('shiplog-merged-label').textContent = view.mergedLabel(s, d.window_days);
+          // "since Aug 2026" (all time) or "last N days" (an older Bridge). See shiplog.js.
+          $('shiplog-merged-label').textContent = view.mergedLabel(s, d);
           $('shiplog-note').textContent = 'Every run, failures included · updated ' + ago(d.generated_at);
           var list = $('shiplog-list');
           d.prs.slice(0, 8).forEach(function (p) {
