@@ -63,12 +63,51 @@
     return '(' + parts.join(', ') + ')';
   }
 
-  function mergedLabel(s, windowDays) {
-    var split = mergedSplit(s);
-    return 'PRs merged into TideLog, last ' + windowDays + ' days' + (split ? ' ' + split : '');
+  var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+  // How much of the record the headline covers. Bridge sends one of two shapes:
+  //   all time (current): { since: '2026-08-06', ... } -> 'since Aug 2026'
+  //   a window (older):   { window_days: 90 }           -> 'last 90 days'
+  // Read straight off the 'YYYY-MM' text, never through Date, so no visitor's
+  // time zone can move the first run into the month before. Anything else
+  // (a missing or malformed field) gives '' and the label simply omits it,
+  // so the page can never print "last null days".
+  function recordSpan(d) {
+    var m = /^(\d{4})-(\d{2})-\d{2}/.exec((d && d.since) || '');
+    if (m && +m[2] >= 1 && +m[2] <= 12) return 'since ' + MONTHS[+m[2] - 1] + ' ' + m[1];
+    var days = d && d.window_days;
+    if (typeof days === 'number' && days > 0) return 'last ' + days + ' days';
+    return '';
   }
 
-  var api = { chip: chip, isPrUrl: isPrUrl, mergedLabel: mergedLabel, mergedSplit: mergedSplit, prOpened: prOpened };
+  // "of agent runs merged (16 of 37, since Aug 2026)".
+  function rateLabel(s, d) {
+    var span = recordSpan(d);
+    return 'of agent runs merged (' + s.merged_runs + ' of ' + s.terminal_runs + (span ? ', ' + span : '') + ')';
+  }
+
+  // "PRs merged into TideLog since Aug 2026 (13 clean, 3 human-assisted)".
+  // Takes the payload; a bare number is still read as window_days, for a
+  // cached index.html that predates this file.
+  function mergedLabel(s, d) {
+    if (typeof d === 'number') d = { window_days: d };
+    var split = mergedSplit(s);
+    var span = recordSpan(d);
+    // A window reads "…, last 90 days" (as it always did); a start date reads "… since Aug 2026".
+    var sep = span.indexOf('since ') === 0 ? ' ' : ', ';
+    var label = 'PRs merged into TideLog' + (span ? sep + span : '');
+    return label + (split ? ' ' + split : '');
+  }
+
+  var api = {
+    chip: chip,
+    isPrUrl: isPrUrl,
+    mergedLabel: mergedLabel,
+    mergedSplit: mergedSplit,
+    prOpened: prOpened,
+    rateLabel: rateLabel,
+    recordSpan: recordSpan,
+  };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.ShiplogView = api;
 })(this);
